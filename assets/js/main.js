@@ -1,6 +1,11 @@
 (function() {
   "use strict";
 
+  const navigationEntry = performance.getEntriesByType('navigation')[0];
+  if (navigationEntry && navigationEntry.type === 'reload' && 'scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
   /**
    * Header toggle
    */
@@ -10,8 +15,17 @@
     document.querySelector('#header').classList.toggle('header-show');
     headerToggleBtn.classList.toggle('bi-list');
     headerToggleBtn.classList.toggle('bi-x');
+    const isExpanded = document.querySelector('#header').classList.contains('header-show');
+    headerToggleBtn.setAttribute('aria-expanded', isExpanded);
+    headerToggleBtn.setAttribute('aria-label', isExpanded ? 'Close navigation menu' : 'Open navigation menu');
   }
   headerToggleBtn.addEventListener('click', headerToggle);
+  headerToggleBtn.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      headerToggle();
+    }
+  });
 
   /**
    * Hide mobile nav on same-page/hash links
@@ -120,10 +134,44 @@
   });
 
   /**
-   * Initiate glightbox
+   * Portfolio project dialog
    */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
+  const projectDialog = document.querySelector('#project-dialog');
+  const projectDialogImage = projectDialog.querySelector('.project-dialog-image');
+  const projectDialogCategory = projectDialog.querySelector('.project-dialog-category');
+  const projectDialogTitle = projectDialog.querySelector('#project-dialog-title');
+  const projectDialogSummary = projectDialog.querySelector('#project-dialog-summary');
+  const projectDialogLink = projectDialog.querySelector('.project-dialog-link');
+
+  document.querySelectorAll('.project-open').forEach(button => {
+    button.addEventListener('click', () => {
+      const project = button.closest('.portfolio-item');
+      const image = project.querySelector('.portfolio-content img');
+
+      projectDialogImage.src = image.currentSrc || image.src;
+      projectDialogImage.alt = image.alt;
+      projectDialogCategory.textContent = project.dataset.projectCategory;
+      projectDialogTitle.textContent = project.querySelector('.portfolio-info h4').textContent;
+      projectDialogSummary.textContent = project.dataset.projectSummary;
+      projectDialogLink.href = button.dataset.projectUrl;
+      projectDialog.showModal();
+    });
+  });
+
+  projectDialog.querySelector('.project-dialog-close').addEventListener('click', () => {
+    projectDialog.close();
+  });
+
+  projectDialog.addEventListener('click', event => {
+    if (event.target === projectDialog) {
+      projectDialog.close();
+    }
+  });
+
+  projectDialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      projectDialog.close();
+    }
   });
 
   /**
@@ -181,6 +229,22 @@
   /**
    * Correct scrolling position upon page load for URLs containing hash links.
    */
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted && !window.location.hash) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant'
+      });
+    }
+
+    if (navigationEntry && navigationEntry.type === 'reload' && 'scrollRestoration' in history) {
+      setTimeout(() => {
+        history.scrollRestoration = 'auto';
+      }, 0);
+    }
+  });
+
   window.addEventListener('load', function(e) {
     if (window.location.hash) {
       if (document.querySelector(window.location.hash)) {

@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Contacto - Jason Martinez</title>
-  <meta content="" name="description">
+  <title>Jason Martinez | Portfolio</title>
+  <meta content="Portfolio of Jason Martinez, systems engineer, web developer, and UI/UX designer based in Matagalpa, Nicaragua." name="description">
   <meta content="" name="keywords">
 
   <!-- Favicons -->
@@ -15,24 +15,25 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/persona-theme.css" rel="stylesheet">
 
 </head>
 
 <body class="index-page">
 
   <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
+    <i class="header-toggle d-xl-none bi bi-list" role="button" tabindex="0" aria-label="Open navigation menu" aria-controls="navmenu" aria-expanded="false"></i>
 
     <div class="profile-img">
       <img src="assets/img/profile.png" alt="Portrait of Jason Martinez" class="img-fluid rounded-circle">
@@ -72,9 +73,15 @@
 
       <img src="assets/img/background.jpg" alt="" aria-hidden="true" data-aos="fade-in" class="">
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container hero-content" data-aos="fade-up" data-aos-delay="100">
+        <p class="hero-kicker"><span>01</span> CREATIVE DEVELOPER <span class="hero-kicker-line"></span> NICARAGUA</p>
         <h2>Jason Martinez</h2>
-        <p>I'm <span class="typed" data-typed-items="Designer, Developer, Freelancer, Photographer">Designer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
+        <p class="hero-role">I'm <span class="typed" data-typed-items="Designer, Developer, Freelancer, Photographer">Designer</span></p>
+        <div class="hero-actions">
+          <a class="hero-button" href="#portfolio">Explore my work <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="hero-text-link" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+        </div>
+        <a class="hero-scroll" href="#about"><span></span> SCROLL TO EXPLORE</a>
       </div>
 
     </section><!-- /Hero Section -->
@@ -351,7 +358,7 @@
 
             <div class="resume-item">
               <h4>ELIM5 - Frontend Developer</h4>
-              <h5>2021 - Present</h5>
+              <h5>2021 - 2026</h5>
               <p><em>Ontario - CANADA</em></p>
               <ul>
                 <li>Current Job.</li>
@@ -384,79 +391,85 @@
 
           <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
             <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-app">App</li>
-            <li data-filter=".filter-product">Product</li>
-            <li data-filter=".filter-branding">Branding</li>
-            <li data-filter=".filter-books">Books</li>
+            <li data-filter=".filter-app">Android</li>
+            <li data-filter=".filter-html">HTML</li>
+            <li data-filter=".filter-angular">Angular</li>
+            <li data-filter=".filter-wordpress">Wordpress</li>
+            <li data-filter=".filter-net">.NET</li>
           </ul><!-- End Portfolio Filters -->
 
           <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app" data-project-category="Android" data-project-summary="A public portfolio project for Circulo Social 77. Visit the project page to explore more.">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/product3.jpg" class="img-fluid" alt="Circulo Social 77 project preview">
                 <div class="portfolio-info">
                   <h4>Circulo Social 77</h4>
-                  <a href="assets/img/portfolio/product3.jpg" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link" aria-label="Preview image for Circulo Social 77"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="https://www.facebook.com/circulosocial77" title="More Details" class="details-link" aria-label="Open Circulo Social 77 project link"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
+                  <button type="button" class="project-open" data-project-url="https://www.facebook.com/circulosocial77" aria-haspopup="dialog" aria-label="View Circulo Social 77 project details">View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-html" data-project-category="HTML" data-project-summary="A product project featured in my public portfolio. Visit the project page to explore REC Studio.">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/product1.png" class="img-fluid" alt="REC Studio project preview">
                 <div class="portfolio-info">
                   <h4>REC Studio</h4>
-                  <a href="assets/img/portfolio/product1.png" title="Product 1" data-gallery="portfolio-gallery-product" class="glightbox preview-link" aria-label="Preview image for REC Studio"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="https://enchanting-heliotrope-9aa571.netlify.app/" title="More Details" class="details-link" aria-label="Open REC Studio project link"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
+                  <button type="button" class="project-open" data-project-url="https://enchanting-heliotrope-9aa571.netlify.app/" aria-haspopup="dialog" aria-label="View REC Studio project details">View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-html" data-project-category="HTML" data-project-summary="Branding work for REC Studio, featured in my public portfolio. Visit the project page to explore more.">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/product2.png" class="img-fluid" alt="REC Studio branding project preview">
                 <div class="portfolio-info">
                   <h4>REC Studio</h4>
-                  <a href="assets/img/portfolio/product2.png" title="Branding 1" data-gallery="portfolio-gallery-branding" class="glightbox preview-link" aria-label="Preview image for REC Studio branding"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="https://ubiquitous-cascaron-47fdb4.netlify.app/" title="More Details" class="details-link" aria-label="Open REC Studio branding project link"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
+                  <button type="button" class="project-open" data-project-url="https://ubiquitous-cascaron-47fdb4.netlify.app/" aria-haspopup="dialog" aria-label="View REC Studio branding project details">View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-angular" data-project-category="Angular" data-project-summary="An Angular Pokédex project built around the Poké API.">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/product4.png" class="img-fluid" alt="Pokedex app project preview">
                 <div class="portfolio-info">
                   <h4>Pokedex</h4>
-                  <a href="assets/img/portfolio/product4.png" title="Branding 1" data-gallery="portfolio-gallery-book" class="glightbox preview-link" aria-label="Preview image for Pokedex"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="https://jasonmx5.github.io/Poke-API-Angular/" title="More Details" class="details-link" aria-label="Open Pokedex project link"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
+                  <button type="button" class="project-open" data-project-url="https://jasonmx5.github.io/Poke-API-Angular/" aria-haspopup="dialog" aria-label="View Pokedex project details">View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-html" data-project-category="HTML" data-project-summary="A project for A Cut n' Edge, available to explore on the live site.">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/product5.png" class="img-fluid" alt="A Cut n' Edge project preview">
                 <div class="portfolio-info">
                   <h4>A Cut n' Edge</h4>
-                  <a href="assets/img/portfolio/product5.png" title="App 2" data-gallery="portfolio-gallery-app" class="glightbox preview-link" aria-label="Preview image for A Cut n' Edge"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="https://acutnedge.com/" title="More Details" class="details-link" aria-label="Open A Cut n' Edge project link"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
+                  <button type="button" class="project-open" data-project-url="https://acutnedge.com/" aria-haspopup="dialog" aria-label="View A Cut n' Edge project details">View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-wordpress" data-project-category="Wordpress" data-project-summary="A product project for INSECTINICA, featured in my public portfolio. Visit the live site to explore more.">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/product6.png" class="img-fluid" alt="INSECTINICA project preview">
                 <div class="portfolio-info">
                   <h4>INSECTINICA</h4>
-                  <a href="assets/img/portfolio/product6.png" title="Product 2" data-gallery="portfolio-gallery-product" class="glightbox preview-link" aria-label="Preview image for INSECTINICA"><i class="bi bi-zoom-in" aria-hidden="true"></i></a>
-                  <a href="https://insectinica.wordpress.com/" title="More Details" class="details-link" aria-label="Open INSECTINICA project link"><i class="bi bi-link-45deg" aria-hidden="true"></i></a>
+                  <button type="button" class="project-open" data-project-url="https://insectinica.wordpress.com/" aria-haspopup="dialog" aria-label="View INSECTINICA project details">View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-net" data-project-category=".NET" data-project-summary="This is a basic frontend and backend CRUD project built to test and practice what I am learning about .NET.">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/product7.png" class="img-fluid" alt="SkillSnap project preview">
+                <div class="portfolio-info">
+                  <h4>SkillSnap</h4>
+                  <button type="button" class="project-open" data-project-url="https://skillsnapproject.onrender.com" aria-haspopup="dialog" aria-label="View SkillSnap project details">View project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
 
 
           </div><!-- End Portfolio Container -->
@@ -466,6 +479,21 @@
       </div>
 
     </section><!-- /Portfolio Section -->
+
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title" aria-describedby="project-dialog-summary">
+      <button type="button" class="project-dialog-close" aria-label="Close project details">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+      <img class="project-dialog-image" src="" alt="">
+      <div class="project-dialog-content">
+        <p class="project-dialog-category"></p>
+        <h2 id="project-dialog-title"></h2>
+        <p id="project-dialog-summary"></p>
+        <a class="project-dialog-link" href="" target="_blank" rel="noopener noreferrer">
+          Visit project <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </dialog>
 
     <!-- Services Section -->
     <section id="services" class="services section">
@@ -742,7 +770,6 @@
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
